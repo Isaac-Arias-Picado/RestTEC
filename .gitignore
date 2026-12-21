@@ -1,0 +1,29 @@
+# Configuracion local
+configuracion/
+
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Web
+node_modules/
+dist/
+build/
+.angular/
+
+# Secretos
+.env
+*.env
+appsettings.Development.json
+appsettings.Local.json
+
+# Sistema y temporales
+.vscode/
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
