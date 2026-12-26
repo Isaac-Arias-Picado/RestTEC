@@ -11,3 +11,4 @@ Estudiante: Isaac Andrés Arias Picado
 | 20/12/2026 | 10m | Creación de issues y asignación de las primeras tareas | Modelo conceptual, README y documentación |
 | 20/12/2026 | 5m | README inicial | Integrado en `dev` |
 | 20/12/2026 | 20m | Documentación y arquitectura inicial, plan de trabajo y plantillas | Integrado en `dev` |
+| 25/12/2026 | 1.5h | Modelo relacional a partir del conceptual: tablas, llaves, reglas de integridad y diseño del documento de feedback para MongoDB | 16 tablas, pendiente de revisión del grupo. El modelo conceptual sigue sin unirse a `dev` |
