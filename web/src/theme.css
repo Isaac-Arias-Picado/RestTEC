@@ -1,0 +1,74 @@
+:root {
+  --rt-green: #1f4d3a;
+  --rt-green-dark: #163829;
+  --rt-mist: #eef1ef;
+  --rt-amber: #f2b705;
+  --rt-red: #c8372d;
+  --bs-body-bg: var(--rt-mist);
+  --bs-body-font-family: 'Source Sans 3', sans-serif;
+  --bs-body-font-size: 1.05rem;
+}
+
+h1,
+h2,
+h3,
+.rt-display {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 700;
+}
+
+.form-control,
+.form-select {
+  background-color: #fff;
+}
+
+.rt-navbar {
+  background: var(--rt-green);
+}
+
+.rt-navbar .nav-link.active {
+  box-shadow: inset 0 -3px var(--rt-amber);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--rt-green);
+  --bs-btn-border-color: var(--rt-green);
+  --bs-btn-hover-bg: var(--rt-green-dark);
+  --bs-btn-hover-border-color: var(--rt-green-dark);
+  --bs-btn-active-bg: var(--rt-green-dark);
+  --bs-btn-active-border-color: var(--rt-green-dark);
+}
+
+.rt-panel {
+  background: #fff;
+  border: 1px solid #d5dbd7;
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.rt-login {
+  max-width: 24rem;
+  margin: 10vh auto;
+}
+
+/* Comanda de cocina, con el borde inferior cortado */
+.rt-ticket {
+  background: #fff;
+  border-top: 6px solid var(--rt-green);
+  padding: 0.9rem 1rem 1.4rem;
+  margin-bottom: 1rem;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+
+.rt-ticket-cooking {
+  border-top-color: var(--rt-amber);
+}
+
+.rt-ticket-late {
+  border-top-color: var(--rt-red);
+}
+
+.rt-ticket-late .rt-ticket-time {
+  color: var(--rt-red);
+}
