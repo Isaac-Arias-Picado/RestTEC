@@ -8,13 +8,16 @@ import '@fontsource/source-sans-3/600.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './theme.css'
 import App from './App.jsx'
+import { DataProvider } from './context/Data.jsx'
 import { SessionProvider } from './context/Session.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <SessionProvider>
-        <App />
+        <DataProvider>
+          <App />
+        </DataProvider>
       </SessionProvider>
     </BrowserRouter>
   </StrictMode>,
