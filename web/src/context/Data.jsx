@@ -36,8 +36,42 @@ export function DataProvider({ children }) {
     setTables(tables.filter((t) => t.restaurantId !== id))
   }
 
+  // Crea el empleado si no trae id; si lo trae, lo edita
+  function saveEmployee(data) {
+    if (data.id) {
+      setEmployees(employees.map((e) => (e.id === data.id ? data : e)))
+    } else {
+      setEmployees([...employees, { ...data, id: Math.max(0, ...employees.map((e) => e.id)) + 1 }])
+    }
+  }
+
+  function deleteEmployee(id) {
+    setEmployees(employees.filter((e) => e.id !== id))
+  }
+
+  // previous es la mesa antes de editarla; si es nueva, no está en la lista y se agrega
+  function saveTable(data, previous) {
+    setTables(tables.includes(previous) ? tables.map((t) => (t === previous ? data : t)) : [...tables, data])
+  }
+
+  function deleteTable(table) {
+    setTables(tables.filter((t) => t !== table))
+  }
+
   return (
-    <DataContext.Provider value={{ restaurants, employees, tables, saveRestaurant, deleteRestaurant }}>
+    <DataContext.Provider
+      value={{
+        restaurants,
+        employees,
+        tables,
+        saveRestaurant,
+        deleteRestaurant,
+        saveEmployee,
+        deleteEmployee,
+        saveTable,
+        deleteTable,
+      }}
+    >
       {children}
     </DataContext.Provider>
   )
