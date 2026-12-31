@@ -2,5 +2,6 @@
 export const users = [
   { email: 'admin@resttec.test', password: 'admin123', name: 'Administrador', role: 'admin' },
   { email: 'gerente@resttec.test', password: 'gerente123', name: 'Gerente', role: 'gerente' },
-  { email: 'chef@resttec.test', password: 'chef123', name: 'Chef', role: 'chef' },
+  { email: 'chef@resttec.test', password: 'chef123', name: 'Chef 1', role: 'chef' },
+  { email: 'chef2@resttec.test', password: 'chef123', name: 'Chef 2', role: 'chef' },
 ]

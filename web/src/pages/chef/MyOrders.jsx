@@ -1,6 +1,23 @@
 import OrderList from '../../components/OrderList.jsx'
-import { orders } from '../../data/orders.js'
+import { isActive, useOrders } from '../../context/Orders.jsx'
+import { useSession } from '../../context/Session.jsx'
 
 export default function MyOrders() {
-  return <OrderList title="Mis pedidos" orders={orders.filter((order) => order.chef)} />
+  const { orders, completeItem } = useOrders()
+  const { user } = useSession()
+  const mine = orders.filter((order) => order.chef === user.email)
+  const done = mine.filter((order) => !isActive(order))
+
+  return (
+    <>
+      <h1 className="mb-3">Mis pedidos</h1>
+      <OrderList orders={mine.filter(isActive)} onComplete={completeItem} empty="No tienes pedidos pendientes." />
+      {done.length > 0 && (
+        <>
+          <h2 className="fs-4 mt-3">Completados</h2>
+          <OrderList orders={done} />
+        </>
+      )}
+    </>
+  )
 }
