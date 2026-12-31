@@ -14,3 +14,4 @@ Estudiante: Isaac Andrés Arias Picado
 | 25/12/2026 | 1.5h | Modelo relacional a partir del conceptual: tablas, llaves, reglas de integridad y diseño del documento de feedback para MongoDB | 16 tablas, pendiente de revisión del grupo. El modelo conceptual sigue sin unirse a `dev` |
 | 26/12/2026 | 2h | Proyecto base web en React: login de prueba con tres roles, menú por rol, vistas vacías y pedidos con datos de prueba | Compila. Falta conectar las vistas con datos reales |
 | 27/12/2026 | 1h | Revisión del proyecto base web y subida al repositorio | Rama `feature/base-web` en GitHub, pendiente de unir a `dev` |
+| 29/12/2026 | 5h | Vistas del chef, reportes en PDF, costo unitario en los modelos y borradores de manuales | Compila y las pruebas funcionan, con datos de prueba. Subido a `feature/chef-reportes`, pendiente de unir a `dev` |
