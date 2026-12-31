@@ -12,6 +12,8 @@
     "@fontsource/barlow-semi-condensed": "^6.0.0",
     "@fontsource/source-sans-3": "^6.0.0",
     "bootstrap": "^5.3.9",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
