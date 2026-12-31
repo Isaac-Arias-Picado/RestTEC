@@ -14,7 +14,7 @@
 
 ### Estructuras de datos
 
-Un pedido tiene `id`, `table`, `chef`, `placedAt` y una lista `items`. Cada elemento de la lista tiene `id`, `qty`, `name`, `minutes` y `done`.
+Un pedido tiene `id`, `restaurantId`, `table`, `chef`, `placedAt` y una lista `items`. Cada elemento de la lista tiene `id`, `qty`, `name`, `minutes` y `done`.
 
 Las vistas comparten la lista de pedidos por medio de un contexto de React. La lista se guarda en `sessionStorage` para conservar los cambios al recargar.
 

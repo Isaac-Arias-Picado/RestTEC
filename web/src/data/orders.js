@@ -2,6 +2,7 @@
 export const testOrders = [
   {
     id: 101,
+    restaurantId: 1,
     table: 1,
     chef: 'chef@resttec.test',
     minutesAgo: 11,
@@ -12,6 +13,7 @@ export const testOrders = [
   },
   {
     id: 102,
+    restaurantId: 1,
     table: 5,
     chef: 'chef2@resttec.test',
     minutesAgo: 28,
@@ -19,6 +21,7 @@ export const testOrders = [
   },
   {
     id: 104,
+    restaurantId: 1,
     table: 3,
     chef: null,
     minutesAgo: 6,
@@ -26,6 +29,7 @@ export const testOrders = [
   },
   {
     id: 105,
+    restaurantId: 1,
     table: 7,
     chef: null,
     minutesAgo: 2,

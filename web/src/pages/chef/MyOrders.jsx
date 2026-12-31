@@ -1,9 +1,9 @@
 import OrderList from '../../components/OrderList.jsx'
-import { isActive, useOrders } from '../../context/Orders.jsx'
+import { isActive, useRestaurantOrders } from '../../context/Orders.jsx'
 import { useSession } from '../../context/Session.jsx'
 
 export default function MyOrders() {
-  const { orders, completeItem } = useOrders()
+  const { orders, completeItem } = useRestaurantOrders()
   const { user } = useSession()
   const mine = orders.filter((order) => order.chef === user.email)
   const done = mine.filter((order) => !isActive(order))

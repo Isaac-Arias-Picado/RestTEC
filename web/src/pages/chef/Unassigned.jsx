@@ -1,10 +1,10 @@
 import { Button } from 'react-bootstrap'
 import OrderList from '../../components/OrderList.jsx'
-import { isActive, useOrders } from '../../context/Orders.jsx'
+import { isActive, useRestaurantOrders } from '../../context/Orders.jsx'
 import { useSession } from '../../context/Session.jsx'
 
 export default function Unassigned() {
-  const { orders, takeOrder } = useOrders()
+  const { orders, takeOrder } = useRestaurantOrders()
   const { user } = useSession()
 
   return (

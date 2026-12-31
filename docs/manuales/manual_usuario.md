@@ -8,7 +8,7 @@ Escriba su correo y contraseña y presione "Iniciar sesión". El sistema muestra
 
 ### Inicio
 
-Muestra los pedidos activos, agrupados por chef. El grupo "Sin asignar" tiene los pedidos que nadie ha tomado. Cada comanda indica el número de pedido, la mesa, los platos y el tiempo restante.
+Muestra los pedidos activos del restaurante del chef, agrupados por chef. El grupo "Sin asignar" tiene los pedidos que nadie ha tomado. Cada comanda indica el número de pedido, la mesa, los platos y el tiempo restante.
 
 El borde verde indica un pedido sin asignar, el amarillo un pedido en preparación y el rojo un pedido atrasado.
 

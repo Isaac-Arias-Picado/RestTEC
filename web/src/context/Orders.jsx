@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { testOrders } from '../data/orders.js'
+import { useSession } from './Session.jsx'
 
 const OrdersContext = createContext(null)
 const KEY = 'resttec-orders'
@@ -39,6 +40,13 @@ export function OrdersProvider({ children }) {
 }
 
 export const useOrders = () => useContext(OrdersContext)
+
+// Solo los pedidos del restaurante del usuario
+export function useRestaurantOrders() {
+  const context = useOrders()
+  const { user } = useSession()
+  return { ...context, orders: context.orders.filter((order) => order.restaurantId === user.restaurantId) }
+}
 
 export const isActive = (order) => order.items.some((item) => !item.done)
 
