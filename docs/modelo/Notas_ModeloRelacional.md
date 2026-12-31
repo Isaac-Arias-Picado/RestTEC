@@ -1,5 +1,9 @@
 # Notas del modelo relacional
 
+## Precio y costo de la línea
+
+`Linea_Pedido` copia `precio_unitario` y `costo_unitario` del menú al crear el pedido. Así, un cambio posterior en el menú no altera las facturas ni la ganancia de pedidos anteriores.
+
 ## Datos que se calculan y no se guardan
 
 - Hora estimada de fin de una línea: fecha y hora del pedido más el tiempo estimado de la línea.
