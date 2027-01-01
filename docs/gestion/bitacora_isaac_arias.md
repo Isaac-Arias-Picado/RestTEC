@@ -16,3 +16,5 @@ Estudiante: Isaac Andrés Arias Picado
 | 27/12/2026 | 1h | Revisión del proyecto base web y subida al repositorio | Rama `feature/base-web` en GitHub, pendiente de unir a `dev` |
 | 29/12/2026 | 5h | Vistas del chef, reportes en PDF, costo unitario en los modelos y borradores de manuales | Compila y las pruebas funcionan, con datos de prueba. Subido a `feature/chef-reportes`, pendiente de unir a `dev` |
 | 31/12/2026 | 45m | Revisión del PR #19 (vistas de administración) | Compila junto con la rama propia. Queda por decidir el horario de las mesas y hay detalles menores |
+| 31/12/2026 | 1.5h | Unión de `dev` (con administración) en la rama propia, resolución de conflictos y horario de las mesas en ambos modelos | Compila. Actualizado en el PR #20, en espera de revisión |
+| 01/01/2027 | 10m | Actualización de la bitácora y subida al repositorio | PR #20 pendiente de unir a `dev` |
