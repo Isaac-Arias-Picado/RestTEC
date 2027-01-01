@@ -9,7 +9,7 @@
 | Documentación y arquitectura inicial | Isaac Arias | 24/12/2026 | Terminado |
 | Modelo relacional | Isaac Arias | Por definir | Terminado |
 | Proyecto base web | Isaac Arias | Por definir | Terminado |
-| Vistas de administración | Byron Bolaños | 04/01/2027 | Pendiente |
+| Vistas de administración | Byron Bolaños | 04/01/2027 | Terminado |
 | Vistas de administrador de restaurante | Esteban López | 04/01/2027 | Pendiente |
 | Vistas de la app móvil: estado y feedback | Esteban López | 04/01/2027 | Pendiente |
 | Vistas de la app móvil: registro, pedido y carrito | Raymond Araya | 04/01/2027 | Pendiente |
