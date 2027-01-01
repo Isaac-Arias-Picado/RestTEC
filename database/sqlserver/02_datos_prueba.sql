@@ -113,7 +113,7 @@ CROSS JOIN (VALUES
 DECLARE @i INT = 1, @rest INT, @mesa INT, @chef INT, @fecha DATETIME2(0), @pedido INT;
 WHILE @i <= 120
 BEGIN
-    SET @rest = 1 + @i % 3;
+    SET @rest = 1 + (@i / 12) % 3;
     SET @mesa = 1 + @i % 3;
     SET @chef = CASE @rest WHEN 1 THEN 3 WHEN 2 THEN 5 ELSE 7 END;
     SET @fecha = DATEADD(HOUR, 12 + @i % 7, CAST(DATEADD(DAY, -(1 + @i % 30), CAST(GETDATE() AS DATE)) AS DATETIME2(0)));
