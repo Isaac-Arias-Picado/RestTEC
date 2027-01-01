@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Alert, Button, Col, Form, Modal, Row, Table } from 'react-bootstrap'
+import { Alert, Button, Col, Form, InputGroup, Modal, Row, Table } from 'react-bootstrap'
 import LocationFields from '../../components/LocationFields.jsx'
 import { fullName, useData } from '../../context/Data.jsx'
 
@@ -18,8 +18,12 @@ const emptyEmployee = {
   email: '',
   password: '',
   restaurantId: null,
-  phones: [],
+  phones: [''],
 }
+
+// Indica si el empleado es el único administrador
+const isOnlyAdmin = (employees, employee) =>
+  employee?.role === 'admin' && employees.filter((e) => e.role === 'admin').length === 1
 
 export default function Employees() {
   const { employees, restaurants, saveEmployee, deleteEmployee } = useData()
@@ -28,6 +32,7 @@ export default function Employees() {
 
   // Restaurante del que es gerente, si tiene
   const managed = restaurants.find((r) => r.managerId === deleting?.id)
+  const onlyAdmin = isOnlyAdmin(employees, deleting)
 
   function handleSave(employee) {
     saveEmployee(employee)
@@ -56,6 +61,7 @@ export default function Employees() {
                 <th>Nombre</th>
                 <th>Rol</th>
                 <th>Correo</th>
+                <th>Teléfonos</th>
                 <th>Nacimiento</th>
                 <th>Residencia</th>
                 <th className="text-end">Salario</th>
@@ -68,6 +74,11 @@ export default function Employees() {
                   <td className="fw-semibold">{fullName(e)}</td>
                   <td>{roles[e.role]}</td>
                   <td>{e.email}</td>
+                  <td>
+                    {e.phones.map((phone) => (
+                      <div key={phone} className="text-nowrap">{phone}</div>
+                    ))}
+                  </td>
                   <td>{e.birthDate.split('-').reverse().join('/')}</td>
                   <td>{e.district}, {e.canton}, {e.province}</td>
                   <td className="text-end text-nowrap">₡{e.salary.toLocaleString('es-CR')}</td>
@@ -96,13 +107,15 @@ export default function Employees() {
           <Modal.Body>
             {managed ? (
               <>No se puede eliminar: es gerente de <strong>{managed.name}</strong>. Primero cambie el gerente.</>
+            ) : onlyAdmin ? (
+              'No se puede eliminar: es el único administrador.'
             ) : (
               <>¿Eliminar a <strong>{fullName(deleting)}</strong>?</>
             )}
           </Modal.Body>
           <Modal.Footer>
             <Button variant="outline-secondary" onClick={() => setDeleting(null)}>Cancelar</Button>
-            <Button variant="danger" onClick={handleDelete} disabled={Boolean(managed)}>Eliminar</Button>
+            <Button variant="danger" onClick={handleDelete} disabled={Boolean(managed) || onlyAdmin}>Eliminar</Button>
           </Modal.Footer>
         </Modal>
       )}
@@ -116,9 +129,14 @@ function EmployeeForm({ initial, onSave, onClose }) {
   const [error, setError] = useState(false)
 
   const isManager = restaurants.some((r) => r.managerId === initial.id)
+  const onlyAdmin = isOnlyAdmin(employees, initial)
 
   function update(changes) {
     setForm({ ...form, ...changes })
+  }
+
+  function updatePhone(index, phone) {
+    update({ phones: form.phones.map((p, i) => (i === index ? phone : p)) })
   }
 
   function handleSubmit(event) {
@@ -138,6 +156,10 @@ function EmployeeForm({ initial, onSave, onClose }) {
       lastName2: form.lastName2.trim(),
       salary: Number(form.salary),
       email,
+      // El administrador no pertenece a un restaurante
+      restaurantId: form.role === 'admin' ? null : form.restaurantId,
+      // Set quita los teléfonos repetidos
+      phones: [...new Set(form.phones)],
     })
   }
 
@@ -180,13 +202,14 @@ function EmployeeForm({ initial, onSave, onClose }) {
             </Form.Group>
             <Form.Group as={Col} md={4} className="mb-3" controlId="role">
               <Form.Label>Rol</Form.Label>
-              <Form.Select {...field('role')} disabled={isManager}>
+              <Form.Select {...field('role')} disabled={isManager || onlyAdmin}>
                 <option value="">Seleccione</option>
                 {Object.entries(roles).map(([value, label]) => (
                   <option key={value} value={value}>{label}</option>
                 ))}
               </Form.Select>
               {isManager && <Form.Text>Tiene un restaurante a cargo.</Form.Text>}
+              {onlyAdmin && <Form.Text>Es el único administrador.</Form.Text>}
             </Form.Group>
           </Row>
 
@@ -201,7 +224,34 @@ function EmployeeForm({ initial, onSave, onClose }) {
             </Form.Group>
           </Row>
 
-          {error && <Alert variant="danger" className="mb-0">Ya hay un empleado con ese correo.</Alert>}
+          <Form.Label as="div">Teléfonos</Form.Label>
+          {form.phones.map((phone, index) => (
+            <InputGroup key={index} className="mb-2">
+              <Form.Control
+                type="tel"
+                aria-label={`Teléfono ${index + 1}`}
+                placeholder="8888-8888"
+                pattern="[0-9]{4}-[0-9]{4}"
+                title="Use el formato 8888-8888"
+                value={phone}
+                onChange={(e) => updatePhone(index, e.target.value)}
+                required
+              />
+              {form.phones.length > 1 && (
+                <Button
+                  variant="outline-secondary"
+                  onClick={() => update({ phones: form.phones.filter((_, i) => i !== index) })}
+                >
+                  Quitar
+                </Button>
+              )}
+            </InputGroup>
+          ))}
+          <Button variant="outline-secondary" size="sm" onClick={() => update({ phones: [...form.phones, ''] })}>
+            Agregar teléfono
+          </Button>
+
+          {error && <Alert variant="danger" className="mt-3 mb-0">Ya hay un empleado con ese correo.</Alert>}
         </Modal.Body>
         <Modal.Footer>
           <Button variant="outline-secondary" onClick={onClose}>Cancelar</Button>
