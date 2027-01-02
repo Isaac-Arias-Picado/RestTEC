@@ -17,4 +17,7 @@ Estudiante: Isaac Andrés Arias Picado
 | 29/12/2026 | 5h | Vistas del chef, reportes en PDF, costo unitario en los modelos y borradores de manuales | Compila y las pruebas funcionan, con datos de prueba. Subido a `feature/chef-reportes`, pendiente de unir a `dev` |
 | 31/12/2026 | 45m | Revisión del PR #19 (vistas de administración) | Compila junto con la rama propia. Queda por decidir el horario de las mesas y hay detalles menores |
 | 31/12/2026 | 1.5h | Unión de `dev` (con administración) en la rama propia, resolución de conflictos y horario de las mesas en ambos modelos | Compila. Actualizado en el PR #20, en espera de revisión |
+| 31/12/2026 | 4h | Adelanto del Sprint 2: SQL Server (esquema, datos de prueba, procedimientos y reglas), datos de feedback en MongoDB y API en C# con login, chef y reportes | El API compila y se probaron los reportes. Falta publicar en IIS. Rama `feature/sqlserver`, sin unir a `dev` |
 | 01/01/2027 | 10m | Actualización de la bitácora y subida al repositorio | PR #20 pendiente de unir a `dev` |
+| 01/01/2027 | 2h | Revisión del adelanto del Sprint 2 | Rama `feature/sqlserver`, sin unir a `dev` |
+| 02/01/2027 | 15m | Correcciones de la revisión del PR #20 y actualización de la rama del Sprint 2 con `dev` | PR #20 unido a `dev`. Compila |
