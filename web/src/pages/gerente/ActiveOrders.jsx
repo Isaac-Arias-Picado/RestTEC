@@ -1,8 +1,8 @@
 import OrderList from '../../components/OrderList.jsx'
-import { isActive, useOrders } from '../../context/Orders.jsx'
+import { isActive, useRestaurantOrders } from '../../context/Orders.jsx'
 
 export default function ActiveOrders() {
-  const { orders } = useOrders()
+  const { orders } = useRestaurantOrders()
 
   return (
     <>
