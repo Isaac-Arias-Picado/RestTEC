@@ -69,6 +69,7 @@ h3,
   border-top-color: var(--rt-red);
 }
 
+.rt-item-late,
 .rt-ticket-late .rt-ticket-time {
   color: var(--rt-red);
 }

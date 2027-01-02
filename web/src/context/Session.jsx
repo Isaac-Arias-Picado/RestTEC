@@ -10,7 +10,7 @@ export function SessionProvider({ children }) {
   function login(email, password) {
     const found = users.find((u) => u.email === email.trim() && u.password === password)
     if (!found) return null
-    const session = { email: found.email, name: found.name, role: found.role }
+    const session = { email: found.email, name: found.name, role: found.role, restaurantId: found.restaurantId }
     sessionStorage.setItem(KEY, JSON.stringify(session))
     setUser(session)
     return session

@@ -14,6 +14,7 @@ export const sections = {
     { path: '/gerente/reportes', label: 'Reportes' },
   ],
   chef: [
+    { path: '/chef/inicio', label: 'Inicio' },
     { path: '/chef/sin-asignar', label: 'Sin asignar' },
     { path: '/chef/mis-pedidos', label: 'Mis pedidos' },
   ],

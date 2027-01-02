@@ -9,6 +9,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './theme.css'
 import App from './App.jsx'
 import { DataProvider } from './context/Data.jsx'
+import { OrdersProvider } from './context/Orders.jsx'
 import { SessionProvider } from './context/Session.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -16,7 +17,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <SessionProvider>
         <DataProvider>
-          <App />
+          <OrdersProvider>
+            <App />
+          </OrdersProvider>
         </DataProvider>
       </SessionProvider>
     </BrowserRouter>

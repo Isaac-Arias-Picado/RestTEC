@@ -11,6 +11,7 @@ import Dishes from './pages/gerente/Dishes.jsx'
 import RestaurantMenu from './pages/gerente/RestaurantMenu.jsx'
 import Invoice from './pages/gerente/Invoice.jsx'
 import Reports from './pages/gerente/Reports.jsx'
+import ChefHome from './pages/chef/Home.jsx'
 import Unassigned from './pages/chef/Unassigned.jsx'
 import MyOrders from './pages/chef/MyOrders.jsx'
 
@@ -40,6 +41,7 @@ export default function App() {
 
       <Route element={<ProtectedRoute role="chef" />}>
         <Route element={<Layout />}>
+          <Route path="/chef/inicio" element={<ChefHome />} />
           <Route path="/chef/sin-asignar" element={<Unassigned />} />
           <Route path="/chef/mis-pedidos" element={<MyOrders />} />
         </Route>

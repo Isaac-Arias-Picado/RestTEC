@@ -1,6 +1,13 @@
 import OrderList from '../../components/OrderList.jsx'
-import { orders } from '../../data/orders.js'
+import { isActive, useRestaurantOrders } from '../../context/Orders.jsx'
 
 export default function ActiveOrders() {
-  return <OrderList title="Pedidos activos" orders={orders} />
+  const { orders } = useRestaurantOrders()
+
+  return (
+    <>
+      <h1 className="mb-3">Pedidos activos</h1>
+      <OrderList orders={orders.filter(isActive)} empty="No hay pedidos activos." />
+    </>
+  )
 }
